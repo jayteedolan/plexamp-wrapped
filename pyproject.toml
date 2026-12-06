@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plexamp-wrapped"
+version = "0.1.0"
+description = "Spotify/Apple Music style 'Wrapped' year-in-review images from your Plex or Tautulli listening history."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "plexamp-wrapped contributors" }]
+keywords = ["plex", "plexamp", "tautulli", "wrapped", "music", "statistics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "Pillow>=9.2",
+    "requests>=2.25",
+    "urllib3>=1.26",
+    "tomli>=1.1; python_version < '3.11'",
+    "tzdata; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+plexamp-wrapped = "plexamp_wrapped.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jayteedolan/plexamp-wrapped"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+plexamp_wrapped = ["assets/fonts/*.ttf", "assets/fonts/OFL.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "E501"]

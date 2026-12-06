@@ -1,0 +1,10 @@
+.git
+.github
+tests
+docs
+*.db
+*.db-wal
+config.toml
+plexamp-wrapped.toml
+wrapped
+__pycache__

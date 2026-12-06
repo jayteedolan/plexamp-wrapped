@@ -1,0 +1,38 @@
+# plexamp-wrapped configuration
+#
+# Copy to ./plexamp-wrapped.toml (or ~/.config/plexamp-wrapped/config.toml, or pass --config FILE)
+# and keep it private: it contains secrets. The name `plexamp-wrapped.toml` is already in .gitignore.
+#
+# Precedence: command line  >  environment variables  >  this file.
+
+# Which backend to read from. Optional: it is inferred from what is configured below.
+# One of: "tautulli-api", "tautulli-db", "plex-api", "plex-db"
+# source = "tautulli-api"
+
+# ---- defaults for `plexamp-wrapped generate` (all optional) --------------------------------
+# user = "alice"              # account name or id (see `plexamp-wrapped users`)
+# year = 2026                 # default: the current year
+# timezone = "Europe/London"  # day/hour boundaries; default: this computer's timezone
+# theme = "plex"              # plex | pop | sunset | mono
+# out = "wrapped"             # output folder
+# rank_by = "plays"           # "plays" or "minutes"
+# min_play_seconds = 30       # ignore plays shorter than this (skips)
+# no_artwork = false          # true = never download album/artist art
+# insecure = false            # true = accept self-signed HTTPS certificates
+
+[tautulli]
+# API access (recommended: richest history, includes how long you really listened)
+# url = "http://localhost:8181"
+# api_key = "your-tautulli-api-key"   # Tautulli > Settings > Web Interface > API Key
+# Or read tautulli.db directly (no server needed, also works offline):
+# db = "/opt/Tautulli/tautulli.db"
+
+[plex]
+# Direct Plex server access
+# url = "http://localhost:32400"
+# token = "your-plex-token"
+# Or read the Plex library database directly:
+# db = "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Plug-in Support/Databases/com.plexapp.plugins.library.db"
+#
+# Artwork: if a Plex url+token (or Tautulli url+api_key) is configured, album and artist art is
+# downloaded from it even when the history itself comes from a database file.
